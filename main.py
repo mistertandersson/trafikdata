@@ -79,5 +79,14 @@ df = pd.DataFrame(rows)
 
 print(f"Antal trafikincidenter: {len(df)}")
 
-# Spara resultatet som CSV
-df.to_csv("trafikincidenter.csv", index=False, encoding="utf-8-sig")
+# Skapa unikt filnamn med datum och tid
+from datetime import datetime
+
+timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
+filename = f"trafikincidenter_{timestamp}.csv"
+
+# Spara resultatet
+df.to_csv(filename, index=False, encoding="utf-8-sig")
+
+print(f"Filen sparad: {filename}")
