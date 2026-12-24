@@ -1,0 +1,83 @@
+import requests
+import pandas as pd
+import os
+
+# Hämta API-nyckel från GitHub Secrets
+API_KEY = os.environ["TRAFIKVERKET_API_KEY"]
+
+url = "https://api.trafikinfo.trafikverket.se/v2/data.json"
+
+query = f"""
+<REQUEST>
+    <LOGIN authenticationkey="{API_KEY}" />
+    <QUERY objecttype="Situation" namespace="road.trafficinfo" schemaversion="1.6" limit="10000">
+        <FILTER>
+            <EQ name="Deviation.SafetyRelatedMessage" value="true" />
+        </FILTER>
+        <INCLUDE>Id</INCLUDE>
+        <INCLUDE>PublicationTime</INCLUDE>
+        <INCLUDE>Deviation.Header</INCLUDE>
+        <INCLUDE>Deviation.Message</INCLUDE>
+        <INCLUDE>Deviation.MessageType</INCLUDE>
+        <INCLUDE>Deviation.MessageTypeValue</INCLUDE>
+        <INCLUDE>Deviation.MessageCode</INCLUDE>
+        <INCLUDE>Deviation.MessageCodeValue</INCLUDE>
+        <INCLUDE>Deviation.SeverityCode</INCLUDE>
+        <INCLUDE>Deviation.SeverityText</INCLUDE>
+        <INCLUDE>Deviation.SafetyRelatedMessage</INCLUDE>
+        <INCLUDE>Deviation.StartTime</INCLUDE>
+        <INCLUDE>Deviation.EndTime</INCLUDE>
+        <INCLUDE>Deviation.RoadNumber</INCLUDE>
+    </QUERY>
+</REQUEST>
+"""
+
+response = requests.post(
+    url,
+    data=query.encode("utf-8"),
+    headers={"Content-Type": "text/xml"},
+    timeout=60
+)
+
+response.raise_for_status()
+
+data = response.json()
+
+# Hämta situationerna från API-svaret
+situations = data["RESPONSE"]["RESULT"][0].get("Situation", [])
+
+# Skapa en lista med trafikincidenter
+rows = []
+
+for situation in situations:
+
+    deviations = situation.get("Deviation", [])
+
+    # Hantera både lista och enskilt objekt
+    if isinstance(deviations, dict):
+        deviations = [deviations]
+
+    for deviation in deviations:
+
+        rows.append({
+            "ID": situation.get("Id"),
+            "Publiceringstid": situation.get("PublicationTime"),
+            "Rubrik": deviation.get("Header"),
+            "Meddelande": deviation.get("Message"),
+            "Händelsetyp": deviation.get("MessageType"),
+            "Händelsekod": deviation.get("MessageCode"),
+            "Påverkansgrad": deviation.get("SeverityText"),
+            "Påverkanskod": deviation.get("SeverityCode"),
+            "Säkerhetsrelaterad": deviation.get("SafetyRelatedMessage"),
+            "Starttid": deviation.get("StartTime"),
+            "Sluttid": deviation.get("EndTime"),
+            "Vägnummer": deviation.get("RoadNumber")
+        })
+
+# Skapa DataFrame
+df = pd.DataFrame(rows)
+
+print(f"Antal trafikincidenter: {len(df)}")
+
+# Spara resultatet som CSV
+df.to_csv("trafikincidenter.csv", index=False, encoding="utf-8-sig")
