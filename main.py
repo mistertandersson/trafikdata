@@ -62,7 +62,7 @@ for situation in situations:
         rows.append({
             "ID": situation.get("Id"),
             "Publiceringstid": situation.get("PublicationTime"),
-            "Rubrik": deviation.get("Header"),
+            "Län": deviation.get("CountyNo"),
             "Meddelande": deviation.get("Message"),
             "Händelsetyp": deviation.get("MessageType"),
             "Händelsekod": deviation.get("MessageCode"),
