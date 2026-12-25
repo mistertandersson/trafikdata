@@ -16,7 +16,7 @@ query = f"""
         </FILTER>
         <INCLUDE>Id</INCLUDE>
         <INCLUDE>PublicationTime</INCLUDE>
-        <INCLUDE>Deviation.Header</INCLUDE>
+        <INCLUDE>Deviation.CountyNo</INCLUDE>
         <INCLUDE>Deviation.Message</INCLUDE>
         <INCLUDE>Deviation.MessageType</INCLUDE>
         <INCLUDE>Deviation.MessageTypeValue</INCLUDE>
