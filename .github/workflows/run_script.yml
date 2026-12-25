@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: '17 * * * *'
 
+permissions:
+  contents: write
+
 jobs:
   run-python:
     runs-on: ubuntu-latest
@@ -33,3 +36,11 @@ jobs:
           name: trafikincidenter-${{ github.run_id }}
           path: trafikincidenter_*.csv
           retention-days: 90
+
+      - name: Spara CSV direkt i repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trafikincidenter_*.csv
+          git commit -m "Uppdatera trafikincidenter" || echo "Ingen förändring att spara"
+          git push
