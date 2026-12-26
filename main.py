@@ -92,17 +92,14 @@ df.to_csv(filename, index=False, encoding="utf-8-sig")
 # print(f"Filen sparad: {filename}")
 
 # Filnamn
-# filnamn = "samlad_data.csv"
-
-# Data från den aktuella körningen
-# ny_data = pd.DataFrame(rows)
+filnamn = "samlad_data.csv"
 
 # Om filen redan finns: läs in och lägg till nya data
-# if os.path.exists(filnamn):
-#    gammal_data = pd.read_csv(filnamn)
-#    samlad_data = pd.concat([gammal_data, ny_data], ignore_index=True)
-# else:
-#    samlad_data = ny_data
+if os.path.exists(filnamn):
+    gammal_data = pd.read_csv(filnamn)
+    samlad_data = pd.concat([gammal_data, df], ignore_index=True)
+else:
+    samlad_data = df
 
 # Spara den samlade filen
-# samlad_data.to_csv(filnamn, index=False)
+samlad_data.to_csv(filnamn, index=False)
