@@ -75,34 +75,34 @@ for situation in situations:
         })
 
 # Skapa DataFrame
-# df = pd.DataFrame(rows)
+df = pd.DataFrame(rows)
 
 # print(f"Antal trafikincidenter: {len(df)}")
 
 # Skapa unikt filnamn med datum och tid
-# from datetime import datetime
+from datetime import datetime
 
-# timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
-# filename = f"trafikincidenter_{timestamp}.csv"
+filename = f"trafikincidenter_{timestamp}.csv"
 
 # Spara resultatet
-# df.to_csv(filename, index=False, encoding="utf-8-sig")
+df.to_csv(filename, index=False, encoding="utf-8-sig")
 
 # print(f"Filen sparad: {filename}")
 
 # Filnamn
-filnamn = "samlad_data.csv"
+# filnamn = "samlad_data.csv"
 
 # Data från den aktuella körningen
-ny_data = pd.DataFrame(rows)
+# ny_data = pd.DataFrame(rows)
 
 # Om filen redan finns: läs in och lägg till nya data
-if os.path.exists(filnamn):
-    gammal_data = pd.read_csv(filnamn)
-    samlad_data = pd.concat([gammal_data, ny_data], ignore_index=True)
-else:
-    samlad_data = ny_data
+# if os.path.exists(filnamn):
+#    gammal_data = pd.read_csv(filnamn)
+#    samlad_data = pd.concat([gammal_data, ny_data], ignore_index=True)
+# else:
+#    samlad_data = ny_data
 
 # Spara den samlade filen
-samlad_data.to_csv(filnamn, index=False)
+# samlad_data.to_csv(filnamn, index=False)
