@@ -44,3 +44,11 @@ jobs:
           git add trafikincidenter_*.csv
           git commit -m "Uppdatera trafikincidenter" || echo "Ingen förändring att spara"
           git push
+
+      - name: Commit updated CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add samlad_data.csv
+          git diff --cached --quiet || git commit -m "Update CSV data"
+          git push
