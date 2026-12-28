@@ -101,7 +101,8 @@ if os.path.exists(filnamn):
 else:
     samlad_data = df
 
-samlad_data = samlad_data.drop_duplicates(subset=["ID"],keep="last")
+# samlad_data = samlad_data.drop_duplicates(subset=["ID"],keep="last")
+samlad_data = samlad_data.drop_duplicates(subset=["ID", "Händelsekod"], keep="last")
 
 # Spara den samlade filen
 samlad_data.to_csv(filnamn, index=False)
