@@ -65,7 +65,9 @@ for situation in situations:
             "Län": deviation.get("CountyNo"),
             "Meddelande": deviation.get("Message"),
             "Händelsetyp": deviation.get("MessageType"),
+            "Händelsetypvärde": deviation.get("MessageTypeValue"),
             "Händelsekod": deviation.get("MessageCode"),
+            "Händelsekodvärde": deviation.get("MessageCodeValue"),
             "Påverkansgrad": deviation.get("SeverityText"),
             "Påverkanskod": deviation.get("SeverityCode"),
             "Säkerhetsrelaterad": deviation.get("SafetyRelatedMessage"),
@@ -92,7 +94,7 @@ df.to_csv(filename, index=False, encoding="utf-8-sig")
 # print(f"Filen sparad: {filename}")
 
 # Filnamn
-filnamn = "samlad_data.csv"
+filnamn = "srti_data.csv"
 
 # Om filen redan finns: läs in och lägg till nya data
 if os.path.exists(filnamn):
@@ -102,7 +104,7 @@ else:
     samlad_data = df
 
 # samlad_data = samlad_data.drop_duplicates(subset=["ID"],keep="last")
-samlad_data = samlad_data.drop_duplicates(subset=["ID", "Händelsekod"], keep="last")
+# samlad_data = samlad_data.drop_duplicates(subset=["ID", "Händelsekod"], keep="last")
 
 # Spara den samlade filen
 samlad_data.to_csv(filnamn, index=False)
