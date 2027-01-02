@@ -943,3 +943,13 @@ GUID6b97d35a-9bce-474d-a3dd-312e88dbfa33,2027-01-02T00:23:27.852+01:00,[14],"Vil
 
 2027-01-01 23:32",Trafikmeddelande,AnimalPresenceObstruction,Djur på vägen,animalsOnTheRoad,Liten påverkan,2.0,True,2027-01-02T00:20:31.000+01:00,2027-01-02T03:00:00.000+01:00,E20
 GUIDa5bc4eff-b5e8-4314-96bc-66a2e9cb2717,2027-01-02T03:54:25.634+01:00,[18],"Personbil delvis i diket, i höjd med Bergfallet.",Trafikmeddelande,VehicleObstruction,Fordonshaveri,brokenDownVehicle,Liten påverkan,2.0,True,2027-01-02T03:53:00.000+01:00,2027-01-02T05:00:00.000+01:00,Väg 592
+GUID67b47f73-b620-47c2-9b7e-c1305b7a0735,2026-05-18T09:18:08.939+02:00,[12],Rådjur i vägområdet i höjd med trafikplats Kropp. ,Trafikmeddelande,AnimalPresenceObstruction,Djur på vägen,animalsOnTheRoad,Liten påverkan,2.0,True,2026-05-18T09:15:46.000+02:00,2026-05-18T10:20:00.000+02:00,E4
+GUID02be2c55-665c-4d79-9982-d5928c1cb660,2026-12-19T17:25:18.371+01:00,[25],Mycket ren på och omkring vägen mellan Arjeplog och Jäkkvik.,Trafikmeddelande,AnimalPresenceObstruction,Djur på vägen,animalsOnTheRoad,Liten påverkan,2.0,True,2026-12-19T11:26:00.000+01:00,2027-01-08T12:00:00.000+01:00,Väg 95
+GUIDf652f6df-e159-4018-9e0c-33046be696ba,2026-12-22T08:34:37.047+01:00,[24],Mycket vilt som rör sig på och invid vägen mellan Tärnaby och Norska gränsen.,Trafikmeddelande,AnimalPresenceObstruction,Djur på vägen,animalsOnTheRoad,Liten påverkan,2.0,True,2026-12-22T08:32:00.000+01:00,2027-01-04T12:00:00.000+01:00,E12
+GUID61ed3247-0add-465a-b46d-1b5c91d63aa9,2027-01-01T10:38:03.553+01:00,[18],"Belysningsstolpe som lutar in mot vägen i höjd med Ervalla skola, risk för begränsad framkomlighet för högre fordon, personbilar kan passera.",Hinder,GeneralObstruction,Faror på vägen,hazardsOnTheRoad,Liten påverkan,2.0,True,2027-01-01T10:26:00.000+01:00,2027-01-04T16:00:00.000+01:00,Väg 831
+GUID6b97d35a-9bce-474d-a3dd-312e88dbfa33,2027-01-02T00:23:27.852+01:00,[14],"Vildsvin på fel sida viltstänsglet.
+
+
+
+2027-01-01 23:32",Trafikmeddelande,AnimalPresenceObstruction,Djur på vägen,animalsOnTheRoad,Liten påverkan,2.0,True,2027-01-02T00:20:31.000+01:00,2027-01-02T03:00:00.000+01:00,E20
+GUID01a6e826-48ec-45fc-9f2e-85e6c3f3623b,2027-01-02T05:37:39.670+01:00,[19],I trakten kring trafikplats Anundshögsmotet flera vildsvin på eller intill vägen.,Trafikmeddelande,AnimalPresenceObstruction,Djur på vägen,animalsOnTheRoad,Liten påverkan,2.0,True,2027-01-02T05:33:00.000+01:00,2027-01-02T06:45:00.000+01:00,E18
